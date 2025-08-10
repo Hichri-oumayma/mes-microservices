@@ -1,0 +1,20 @@
+package com.agriculteur.service.DTO;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class AgriculteurRequest {
+    private String nom;
+    private String telephone;
+    private String cin;
+    private String codeABarre;
+    private String adresse;
+    private String positionMaps;
+    private Integer gouvernoratId;
+    private Integer delegationId;
+    private Integer imadaId;
+    private Integer distributeurId;
+}

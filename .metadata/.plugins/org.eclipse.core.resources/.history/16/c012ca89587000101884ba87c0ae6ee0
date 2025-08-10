@@ -1,0 +1,11 @@
+package com.distributor.service.DTO;
+
+
+	
+	@Data
+	public class ImadaDTO {
+	    private int id_imada;
+	    private String nom;
+	}
+
+

@@ -1,0 +1,8 @@
+package com.farmer.service.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.farmer.service.entity.Farmer;
+
+public interface FarmerRepository extends JpaRepository<Farmer, Long> {
+}

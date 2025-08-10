@@ -1,0 +1,19 @@
+package com.example.localisationservice.services;
+import java.util.List;
+
+import com.example.localisationservice.repositories.GouvernoratRepository;
+import com.localisationservice.entity.Gouvernorat;
+@Service
+public class GouvernoratService {
+
+    @Autowired
+    private GouvernoratRepository gouvernoratRepository;
+
+    public List<Gouvernorat> getAllGouvernorats() {
+        return gouvernoratRepository.findAll();
+    }
+
+    public Gouvernorat saveGouvernorat(Gouvernorat g) {
+        return gouvernoratRepository.save(g);
+    }
+}

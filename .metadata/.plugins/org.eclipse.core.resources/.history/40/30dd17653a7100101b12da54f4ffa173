@@ -1,0 +1,11 @@
+package com.agriculteur.service.DTO;
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AgriculteurResponse {
+    private Agriculteur agriculteur;
+    private GouvernoratDTO gouvernorat;
+    private DelegationDTO delegation;
+    private ImadaDTO imada;
+    private DistributeurDTO distributeur;
+}

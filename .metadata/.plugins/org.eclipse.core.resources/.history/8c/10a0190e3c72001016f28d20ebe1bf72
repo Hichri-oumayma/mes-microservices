@@ -1,0 +1,22 @@
+package com.statistique_service.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class StatistiqueDetailsDTO {
+    private Integer id;
+    private LocalDateTime date;
+    private boolean encours;
+    private boolean valider;
+    private String pvdevalidation;
+    private String presence;
+    private AgriculteurDTO agriculteur;
+    private List<LigneStatistiqueDTO> lignes;
+}

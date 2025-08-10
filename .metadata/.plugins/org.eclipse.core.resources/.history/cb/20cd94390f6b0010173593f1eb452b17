@@ -1,0 +1,62 @@
+package com.alimentation.service.entity;
+
+import jakarta.persistence.*;
+@Entity
+@Table(name = "consommations")
+public class Consommation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idconsommation;
+
+    @Enumerated(EnumType.STRING) // Pour stocker les noms des enums sous forme de texte dans la base de données
+    private UniteConsommation consommationjr;
+
+    @ManyToOne
+    @JoinColumn(name = "aliments_id_aliments")
+    private Aliment aliment;
+
+    @ManyToOne
+    @JoinColumn(name = "animaux_idanimal")
+    private Animal animal;
+
+    public Consommation() {}
+
+    public Consommation(UniteConsommation consommationjr, Aliment aliment, Animal animal) {
+        this.consommationjr = consommationjr;
+        this.aliment = aliment;
+        this.animal = animal;
+    }
+
+    public int getIdconsommation() {
+        return idconsommation;
+    }
+
+    public void setIdconsommation(int idconsommation) {
+        this.idconsommation = idconsommation;
+    }
+
+    public UniteConsommation getConsommationjr() {
+        return consommationjr;
+    }
+
+    public void setConsommationjr(UniteConsommation consommationjr) {
+        this.consommationjr = consommationjr;
+    }
+
+    public Aliment getAliment() {
+        return aliment;
+    }
+
+    public void setAliment(Aliment aliment) {
+        this.aliment = aliment;
+    }
+
+    public Animal getAnimal() {
+        return animal;
+    }
+
+    public void setAnimal(Animal animal) {
+        this.animal = animal;
+    }
+}

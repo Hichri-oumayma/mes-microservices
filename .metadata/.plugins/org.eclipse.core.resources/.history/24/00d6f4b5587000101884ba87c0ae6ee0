@@ -1,0 +1,8 @@
+package com.distributor.service.DTO;
+
+	@Data
+	public class DelegationDTO {
+	    private int iddelegation;
+	    private String nom;
+	}
+

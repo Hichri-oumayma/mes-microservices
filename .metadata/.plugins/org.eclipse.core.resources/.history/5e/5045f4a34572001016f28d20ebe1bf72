@@ -1,0 +1,18 @@
+package com.statistique_service.dto;
+
+import lombok.Data;
+
+@Data
+public class LigneLigneStatistiqueDTO {
+    private Integer idLigneLigneStat;
+    private Integer quantitecalculer;
+    private Integer quantitevalider;
+    private AlimentDTO alimentId;
+    public LigneLigneStatistiqueDTO(Integer idLigneLigneStat, Integer quantitecalculer, Integer quantitevalider, AlimentDTO alimentId) {
+        this.idLigneLigneStat = idLigneLigneStat;
+        this.quantitecalculer = quantitecalculer;
+        this.quantitevalider = quantitevalider;
+        this.alimentId = alimentId;
+    }
+
+}

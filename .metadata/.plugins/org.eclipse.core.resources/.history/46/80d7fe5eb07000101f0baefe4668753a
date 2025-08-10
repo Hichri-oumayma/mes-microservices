@@ -1,0 +1,60 @@
+package com.agriculteur.service.service;
+import com.agriculteur.service.DTO.ImadaDTO;
+
+import com.agriculteur.service.DTO.AgriculteurDTO;
+import com.agriculteur.service.DTO.DelegationDTO;
+import com.agriculteur.service.DTO.GouvernoratDTO;
+import com.agriculteur.service.client.LocationClient;
+import com.agriculteur.service.entity.Agriculteur;
+import com.agriculteur.service.repository.AgriculteurRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class AgriculteurService {
+
+	 @Autowired
+	    private AgriculteurRepository repository;
+
+	    @Autowired
+	    private LocationClient locationClient;
+	    
+    public AgriculteurService(AgriculteurRepository repository) {
+        this.repository = repository;
+    }
+
+    public Agriculteur saveAgriculteur(Agriculteur agriculteur) {
+        return repository.save(agriculteur);
+    }
+
+    public List<Agriculteur> getAllAgriculteurs() {
+        return repository.findAll();
+    }
+
+    public Agriculteur getAgriculteurById(Integer id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    public void deleteAgriculteur(Integer id) {
+        repository.deleteById(id);
+    }
+    public Agriculteur saveAgriculteur(AgriculteurDTO dto) {
+
+        GouvernoratDTO gouv = locationClient.saveGouvernorat(dto.getGouvernorat());
+        DelegationDTO del = locationClient.saveDelegation(dto.getDelegation());
+        ImadaDTO imada = locationClient.saveImada(dto.getImada());
+
+        Agriculteur agri = AgriculteurMapper.toEntity(dto);
+        agri.setIdGouvernorat(gouv.getId());
+        agri.setIdDelegation(del.getId());
+        agri.setIdImada(imada.getId());
+
+        // À adapter selon la logique pour distributeur
+        agri.setDistributeurId(dto.getDistributeurId());
+
+        return repository.save(agri);
+    }
+}

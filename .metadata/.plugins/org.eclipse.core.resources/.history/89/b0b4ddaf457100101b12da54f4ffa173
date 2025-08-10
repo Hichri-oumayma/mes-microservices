@@ -1,0 +1,28 @@
+package com.agriculteur.service.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.agriculteur.service.DTO.AgriculteurRequest;
+import com.agriculteur.service.DTO.AgriculteurResponse;
+import com.agriculteur.service.service.AgriculteurService;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/api/agriculteurs")
+@RequiredArgsConstructor
+public class AgriculteurController {
+
+	@Autowired 
+	private  AgriculteurService service;
+
+    @PostMapping
+    public ResponseEntity<AgriculteurResponse> create(@RequestBody AgriculteurRequest request) {
+        return ResponseEntity.ok(service.createAgriculteurWithLocationAndDistributeur(request));
+    }
+}

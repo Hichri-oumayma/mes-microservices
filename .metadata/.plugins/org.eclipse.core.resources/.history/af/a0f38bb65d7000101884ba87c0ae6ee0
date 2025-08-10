@@ -1,0 +1,50 @@
+package com.distributor.service.service;
+
+import com.distributor.service.entity.Distributeur;
+import com.distributor.service.repository.DistributeurRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class DistributeurService {
+
+    @Autowired
+    private DistributeurRepository repository;
+
+    public List<Distributeur> getAllDistributeurs() {
+        return repository.findAll();
+    }
+
+    public Optional<Distributeur> getDistributeurById(int id) {
+        return repository.findById(id);
+    }
+
+    public Distributeur createDistributeur(Distributeur d) {
+        return repository.save(d);
+    }
+
+    public void deleteDistributeur(int id) {
+        repository.deleteById(id);
+    }
+
+    public Distributeur updateDistributeur(int id, Distributeur newData) {
+        return repository.findById(id).map(d -> {
+            d.setNomprenom(newData.getNomprenom());
+            d.setTelephone(newData.getTelephone());
+            d.setAdresse(newData.getAdresse());
+            d.setNomcommercial(newData.getNomcommercial());
+            d.setMatriculefiscal(newData.getMatriculefiscal());
+            d.setAutorisation(newData.getAutorisation());
+            d.setEtat(newData.getEtat());
+            d.setLogin(newData.getLogin());
+            d.setMotdepasse(newData.getMotdepasse());
+            d.setGouvernoratId(newData.getGouvernoratId());
+            d.setDelegationId(newData.getDelegationId());
+            d.setImadaId(newData.getImadaId());
+            return repository.save(d);
+        }).orElse(null);
+    }
+}

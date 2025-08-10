@@ -1,0 +1,11 @@
+package com.statistique_service.dto;
+
+import lombok.Data;
+import java.util.List;
+
+@Data
+public class CreateLigneStatistiqueRequest {
+    private int nombre;
+    private int animalId;
+    private List<CreateLigneLigneStatistiqueRequest> sousLignes;
+}

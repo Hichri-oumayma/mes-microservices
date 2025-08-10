@@ -1,0 +1,23 @@
+package com.statistique_service.dto;
+
+import lombok.Data;
+import java.util.List;
+
+@Data
+public class LigneStatistiqueDTO {
+    private Integer idLigneStat;
+    private Integer nombre;
+    private AnimalDTO animal;  // objet animal (pas juste son id)
+    private List<LigneLigneStatistiqueDTO> sousLignes;
+
+    // Constructeur par défaut
+    public LigneStatistiqueDTO() {}
+
+    // Constructeur complet
+    public LigneStatistiqueDTO(Integer idLigneStat, Integer nombre, AnimalDTO animal, List<LigneLigneStatistiqueDTO> sousLignes) {
+        this.idLigneStat = idLigneStat;
+        this.nombre = nombre;
+        this.animal = animal;
+        this.sousLignes = sousLignes;
+    }
+}

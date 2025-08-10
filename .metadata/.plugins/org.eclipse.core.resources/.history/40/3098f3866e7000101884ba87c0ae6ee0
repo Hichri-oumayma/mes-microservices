@@ -1,0 +1,24 @@
+package com.example.localisationservice.services;
+import java.util.List;
+import com.example.localisationservice.repositories.DelegationRepository;
+import com.localisationservice.entity.Delegation;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class DelegationService {
+
+    private final DelegationRepository repository;
+
+    public DelegationService(DelegationRepository repository) {
+        this.repository = repository;
+    }
+
+    public List<Delegation> findAll() {
+        return repository.findAll();
+    }
+
+    public Delegation save(Delegation d) {
+        return repository.save(d);
+    }
+}

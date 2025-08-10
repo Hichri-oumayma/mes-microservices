@@ -1,0 +1,5 @@
+package com.farmer.service.controller;
+
+public class FarmerController {
+
+}

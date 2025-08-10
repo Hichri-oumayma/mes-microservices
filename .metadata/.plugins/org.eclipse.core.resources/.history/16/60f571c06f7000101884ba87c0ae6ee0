@@ -1,0 +1,29 @@
+package com.localisationservice.controllers;
+
+import com.localisationservice.entity.Delegation;
+import com.localisationservice.services.DelegationService;
+
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/delegations")
+public class DelegationController {
+
+    private final DelegationService service;
+
+    public DelegationController(DelegationService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<Delegation> getAll() {
+        return service.findAll();
+    }
+
+    @PostMapping
+    public Delegation save(@RequestBody Delegation d) {
+        return service.save(d);
+    }
+}

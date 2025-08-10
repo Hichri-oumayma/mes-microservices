@@ -1,0 +1,5 @@
+package com.localisationservice.entity;
+
+public class Gouvernorat {
+
+}

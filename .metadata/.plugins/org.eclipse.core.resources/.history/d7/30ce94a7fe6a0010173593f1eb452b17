@@ -1,0 +1,37 @@
+package com.example.animalsservice.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.alimentation.service.entity.Consommation;
+import com.example.animals.service.repository.ConsommationRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ConsommationService {
+
+    @Autowired
+    private ConsommationRepository consommationRepository;
+
+    public List<Consommation> getAllConsommations() {
+        return consommationRepository.findAll();
+    }
+
+    public Optional<Consommation> getConsommationById(Integer id) {
+        return consommationRepository.findById(id);
+    }
+
+    public Consommation createConsommation(Consommation consommation) {
+        return consommationRepository.save(consommation);
+    }
+
+    public Consommation updateConsommation(Consommation consommation) {
+        return consommationRepository.save(consommation);
+    }
+
+    public void deleteConsommation(Integer id) {
+        consommationRepository.deleteById(id);
+    }
+}

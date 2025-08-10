@@ -1,0 +1,21 @@
+package com.statistique_service.service;
+
+import com.statistique_service.dto.StatistiqueDTO;
+import com.statistique_service.entity.Statistique;
+import com.statistique_service.mapper.StatistiqueMapper;
+import com.statistique_service.repository.StatistiqueRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class StatistiqueService {
+
+    @Autowired
+    private StatistiqueRepository statistiqueRepository;
+
+    public StatistiqueDTO getStatistiqueById(int id) {
+        Statistique stat = statistiqueRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Statistique non trouvée avec ID : " + id));
+        return StatistiqueMapper.toStatistiqueDTO(stat);
+    }
+}

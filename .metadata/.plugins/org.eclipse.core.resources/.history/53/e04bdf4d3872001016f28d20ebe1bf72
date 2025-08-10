@@ -1,0 +1,23 @@
+package com.statistique_service.dto;
+
+	import java.time.LocalDateTime;
+	import java.util.List;
+	import lombok.Data;
+
+	@Data
+	public class CreateStatistiqueRequest {
+	    private LocalDateTime date;
+	    private boolean encours;
+	    private int agriculteurId;
+	    private Integer validerPar;
+	    private Boolean valider;
+	    private String pvdevalidation;
+	    private String presence;
+
+	    private List<CreateLigneStatistiqueRequest> lignes;
+
+		public LocalDateTime getDate() {
+			// TODO Auto-generated method stub
+			return null;
+		}
+	}

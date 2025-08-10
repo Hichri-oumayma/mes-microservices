@@ -1,0 +1,25 @@
+package com.distributor.service.DTO;
+
+import com.distributor.service.entity.Distributeur;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class DistributeurResponse {
+	 private String nomprenom;
+	    private String telephone;
+	    private String adresse;
+	    private String nomcommercial;
+	    private String matriculefiscal;
+	    private String autorisation;
+	    private boolean etat;
+	    private String login;
+	    private String motdepasse;
+
+	    private GouvernoratDTO gouvernorat;
+	    private DelegationDTO delegation;
+	    private ImadaDTO imada;
+}

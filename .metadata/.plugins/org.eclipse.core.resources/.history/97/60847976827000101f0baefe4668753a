@@ -1,0 +1,36 @@
+package com.distributor.service.entity;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Table(name = "distributeurs")
+@Data
+public class Distributeur {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int iddistributeur;
+
+    private String nomprenom;
+    private String telephone;
+    private String adresse;
+    private String nomcommercial;
+    private String matriculefiscal;
+    private String autorisation;
+    private Boolean etat;
+    private String login;
+    private String motdepasse;
+
+    @Column(name = "gouvernorats_id_gouvernorat")
+    private int gouvernoratId;
+
+    @Column(name = "delegations_iddelegation")
+    private int delegationId;
+
+    @Column(name = "imadas_id_imada")
+    private int imadaId;
+
+
+
+}

@@ -1,0 +1,4 @@
+package com.distributor.service.DTO;
+public class DelegationDTO {
+
+}

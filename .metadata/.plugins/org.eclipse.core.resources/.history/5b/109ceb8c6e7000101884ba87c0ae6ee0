@@ -1,0 +1,22 @@
+package com.localisationservice.services;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.localisationservice.repositories.GouvernoratRepository;
+import com.localisationservice.entity.Gouvernorat;
+@Service
+public class GouvernoratService {
+
+    @Autowired
+    private GouvernoratRepository gouvernoratRepository;
+
+    public List<Gouvernorat> getAllGouvernorats() {
+        return gouvernoratRepository.findAll();
+    }
+
+    public Gouvernorat saveGouvernorat(Gouvernorat g) {
+        return gouvernoratRepository.save(g);
+    }
+}

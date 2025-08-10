@@ -1,0 +1,12 @@
+package com.distributor.service.DTO;
+
+
+import lombok.Data;
+	
+	@Data
+	public class ImadaDTO {
+	    private int id_imada;
+	    private String nom;
+	}
+
+

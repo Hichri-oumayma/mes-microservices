@@ -1,0 +1,41 @@
+package com.localisationservice.controllers;
+
+import com.localisationservice.entity.Imada;
+import com.localisationservice.services.ImadaService;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+@RestController
+@RequestMapping("/api/imadas")
+public class ImadaController {
+
+    private final ImadaService service;
+
+    public ImadaController(ImadaService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<Imada> getAll() {
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Imada> getById(@PathVariable int id) {
+        Imada imada = service.findById(id);
+        if (imada != null) {
+            return ResponseEntity.ok(imada);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PostMapping
+    public Imada save(@RequestBody Imada i) {
+        return service.save(i);
+    }
+}
+
+}

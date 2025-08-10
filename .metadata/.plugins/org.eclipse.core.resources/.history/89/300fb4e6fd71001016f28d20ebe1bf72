@@ -1,0 +1,5 @@
+package com.statistique_service.repository;
+
+public interface LigneStatistiqueRepository {
+
+}

@@ -1,0 +1,48 @@
+package com.distributor.service.controller;
+
+import com.distributor.service.DTO.DistributeurResponse;
+import com.distributor.service.entity.Distributeur;
+import com.distributor.service.service.DistributeurService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/distributeurs")
+public class DistributeurController {
+
+    @Autowired
+    private DistributeurService service;
+
+    @GetMapping
+    public List<Distributeur> getAll() {
+        return service.getAllDistributeurs();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Distributeur> getById(@PathVariable int id) {
+        return service.getDistributeurById(id);
+    }
+
+    @GetMapping("/with-location/{id}")
+    public DistributeurResponse getDistributeurWithLocation(@PathVariable int id) {
+        return service.getDistributeurWithLocation(id);
+    }
+
+    @PostMapping
+    public Distributeur create(@RequestBody Distributeur d) {
+        return service.createDistributeur(d);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable int id) {
+        service.deleteDistributeur(id);
+    }
+
+    @PutMapping("/{id}")
+    public Distributeur update(@PathVariable int id, @RequestBody Distributeur d) {
+        return service.updateDistributeur(id, d);
+    }
+}

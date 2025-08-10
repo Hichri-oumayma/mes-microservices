@@ -1,0 +1,5 @@
+package com.alimentation.service.entity;
+
+public class Animaux {
+
+}

@@ -1,0 +1,25 @@
+package com.example.localisationservice.services;
+
+import com.example.localisationservice.repositories.ImadaRepository;
+import com.localisationservice.entity.Imada;
+
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class ImadaService {
+
+    private final ImadaRepository repository;
+
+    public ImadaService(ImadaRepository repository) {
+        this.repository = repository;
+    }
+
+    public List<Imada> findAll() {
+        return repository.findAll();
+    }
+
+    public Imada save(Imada i) {
+        return repository.save(i);
+    }
+}

@@ -1,0 +1,5 @@
+package com.example.animalsservice.service;
+
+public class AlimentService {
+
+}

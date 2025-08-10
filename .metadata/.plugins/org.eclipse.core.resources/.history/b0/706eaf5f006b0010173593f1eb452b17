@@ -1,0 +1,13 @@
+package com.alimentation.service;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class AlimentationServiceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(AlimentationServiceApplication.class, args);
+	}
+
+}

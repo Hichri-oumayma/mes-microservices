@@ -1,0 +1,27 @@
+package com.statistique_service.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "lignelignestatistiques")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class LigneLigneStatistique {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id_ligne_lignestat;
+
+    private Integer quantitecalculer;
+
+    private Integer quantitevalider;
+
+    @Column(name = "aliments_id_aliments")
+    private Integer alimentId;
+
+    @ManyToOne
+    @JoinColumn(name = "lignesstatistiques_id_lignestat")
+    private LigneStatistique ligneStatistique;
+}

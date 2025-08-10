@@ -1,0 +1,49 @@
+package com.agriculteur.service.service;
+
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.agriculteur.service.DTO.AgriculteurRequest;
+import com.agriculteur.service.DTO.AgriculteurResponse;
+import com.agriculteur.service.entity.Agriculteur;
+import com.agriculteur.service.feignclient.DistributeurClient;
+import com.agriculteur.service.feignclient.LocationClient;
+import com.agriculteur.service.repository.AgriculteurRepository;
+
+import com.agriculteur.service.DTO.GouvernoratDTO;
+import com.agriculteur.service.DTO.ImadaDTO;
+import com.agriculteur.service.DTO.DelegationDTO;
+import com.agriculteur.service.DTO.DistributeurDTO;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class AgriculteurService {
+	@Autowired 
+    private AgriculteurRepository repository;
+	@Autowired 
+    private  LocationClient locationClient;
+	@Autowired 
+    private DistributeurClient distributeurClient;
+
+    public AgriculteurResponse createAgriculteurWithLocationAndDistributeur(AgriculteurRequest request) {
+        Agriculteur agriculteur = new Agriculteur();
+        BeanUtils.copyProperties(request, agriculteur);
+        agriculteur.setGouvernoratsIdGouvernorat(request.getGouvernoratId());
+        agriculteur.setDelegationsIddelegation(request.getDelegationId());
+        agriculteur.setImadasIdImada(request.getImadaId());
+        agriculteur.setDistributeurId(request.getDistributeurId());
+
+        Agriculteur saved = repository.save(agriculteur);
+
+        GouvernoratDTO gouv = locationClient.getGouvernorat(saved.getGouvernoratsIdGouvernorat());
+        DelegationDTO del = locationClient.getDelegation(saved.getDelegationsIddelegation());
+        ImadaDTO imada = locationClient.getImada(saved.getImadasIdImada());
+        DistributeurDTO dist = distributeurClient.getDistributeur(saved.getDistributeurId());
+
+        return new AgriculteurResponse(saved, gouv, del, imada, dist);
+    }
+
+	
+}

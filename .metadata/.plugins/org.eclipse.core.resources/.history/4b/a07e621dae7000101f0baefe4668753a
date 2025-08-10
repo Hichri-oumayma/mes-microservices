@@ -1,0 +1,33 @@
+package com.agriculteur.service.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "agriculteurs")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Agriculteur {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer idagriculteurs;
+
+    private String nom;
+    private String telephone;
+    private String cin;
+    private String code_a_bare;
+    private String adresse;
+    private String position_maps;
+
+    private Integer gouvernorats_id_gouvernorat;
+    private Integer delegations_iddelegation;
+    private Integer imadas_id_imada;
+
+    private Integer distributeurs_iddistributeur;
+    private Integer distributeurs_gouvernorats_id_gouvernorat;
+    private Integer distributeurs_delegations_iddelegation;
+    private Integer distributeurs_imadas_id_imada;
+}

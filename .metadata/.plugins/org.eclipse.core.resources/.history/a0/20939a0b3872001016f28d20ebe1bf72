@@ -1,0 +1,65 @@
+package com.statistique_service.service;
+
+import com.statistique_service.dto.CreateLigneLigneStatistiqueRequest;
+import com.statistique_service.dto.CreateLigneStatistiqueRequest;
+import com.statistique_service.dto.StatistiqueDTO;
+import com.statistique_service.entity.LigneLigneStatistique;
+import com.statistique_service.entity.LigneStatistique;
+import com.statistique_service.entity.Statistique;
+import com.statistique_service.mapper.StatistiqueMapper;
+import com.statistique_service.repository.StatistiqueRepository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class StatistiqueService {
+
+    @Autowired
+    private StatistiqueRepository statistiqueRepository;
+
+    public StatistiqueDTO getStatistiqueById(int id) {
+        Statistique stat = statistiqueRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Statistique non trouvée avec ID : " + id));
+        return StatistiqueMapper.toStatistiqueDTO(stat);
+    }@Transactional
+    public Statistique createStatistique(CreateStatistiqueRequest request) {
+        Statistique statistique = new Statistique();
+        statistique.setDate(request.getDate());
+        statistique.setEncours(request.isEncours());
+        statistique.setAgriculteursId(request.getAgriculteurId());
+        statistique.setValiderPar(request.getValiderPar());
+        statistique.setValider(request.getValider() != null ? request.getValider() : false);
+        statistique.setPvdevalidation(request.getPvdevalidation());
+        statistique.setPresence(request.getPresence());
+
+        List<LigneStatistique> lignes = new ArrayList<>();
+
+        for (CreateLigneStatistiqueRequest ligneReq : request.getLignes()) {
+            LigneStatistique ligne = new LigneStatistique();
+            ligne.setNombre(ligneReq.getNombre());
+            ligne.setAnimauxId(ligneReq.getAnimalId());
+            ligne.setStatistique(statistique);
+
+            List<LigneLigneStatistique> sousLignes = new ArrayList<>();
+            for (CreateLigneLigneStatistiqueRequest sousLigneReq : ligneReq.getSousLignes()) {
+                LigneLigneStatistique sousLigne = new LigneLigneStatistique();
+                sousLigne.setAlimentsId(sousLigneReq.getAlimentId());
+                sousLigne.setQuantitecalculer(sousLigneReq.getQuantitecalculer());
+                sousLigne.setQuantitevalider(sousLigneReq.getQuantitevalider());
+                sousLigne.setLigneStatistique(ligne);
+                sousLignes.add(sousLigne);
+            }
+            ligne.setLigneLigneStatistiques(sousLignes);
+            lignes.add(ligne);
+        }
+
+        statistique.setLignesStatistiques(lignes);
+
+        return statistiqueRepository.save(statistique);
+    }
+
+}

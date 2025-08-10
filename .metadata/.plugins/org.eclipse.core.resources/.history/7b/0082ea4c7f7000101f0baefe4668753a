@@ -1,0 +1,53 @@
+package com.distributor.service.DTO;
+
+import com.distributor.service.entity.Distributeur;
+import com.localisationservice.entity.Delegation;
+import com.localisationservice.entity.Gouvernorat;
+import com.localisationservice.entity.Imada;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+	@AllArgsConstructor
+	@NoArgsConstructor
+	public class DistributeurResponse {
+	    private Distributeur distributeur;
+	    private Gouvernorat gouvernorat;
+	    private Delegation delegation;
+	    private Imada imada;
+		public Distributeur getDistributeur() {
+			return distributeur;
+		}
+		public void setDistributeur(Distributeur distributeur) {
+			this.distributeur = distributeur;
+		}
+		public Gouvernorat getGouvernorat() {
+			return gouvernorat;
+		}
+		public void setGouvernorat(Gouvernorat gouvernorat) {
+			this.gouvernorat = gouvernorat;
+		}
+		public Delegation getDelegation() {
+			return delegation;
+		}
+		public void setDelegation(Delegation delegation) {
+			this.delegation = delegation;
+		}
+		public Imada getImada() {
+			return imada;
+		}
+		public void setImada(Imada imada) {
+			this.imada = imada;
+		}
+		public DistributeurResponse(Distributeur distributeur, Gouvernorat gouvernorat, Delegation delegation,
+				Imada imada) {
+			super();
+			this.distributeur = distributeur;
+			this.gouvernorat = gouvernorat;
+			this.delegation = delegation;
+			this.imada = imada;
+		}
+		
+	}

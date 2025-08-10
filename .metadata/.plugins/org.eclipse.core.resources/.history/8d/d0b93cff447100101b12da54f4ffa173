@@ -1,0 +1,54 @@
+package com.agriculteur.service.DTO;
+
+import com.agriculteur.service.entity.Agriculteur;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AgriculteurResponse {
+    private Agriculteur agriculteur;
+    private GouvernoratDTO gouvernorat;
+    private DelegationDTO delegation;
+    private ImadaDTO imada;
+    private DistributeurDTO distributeur;
+    
+
+	
+	public Agriculteur getAgriculteur() {
+		return agriculteur;
+	}
+	public void setAgriculteur(Agriculteur agriculteur) {
+		this.agriculteur = agriculteur;
+	}
+	public GouvernoratDTO getGouvernorat() {
+		return gouvernorat;
+	}
+	public void setGouvernorat(GouvernoratDTO gouvernorat) {
+		this.gouvernorat = gouvernorat;
+	}
+	public DelegationDTO getDelegation() {
+		return delegation;
+	}
+	public void setDelegation(DelegationDTO delegation) {
+		this.delegation = delegation;
+	}
+	public ImadaDTO getImada() {
+		return imada;
+	}
+	public void setImada(ImadaDTO imada) {
+		this.imada = imada;
+	}
+	public DistributeurDTO getDistributeur() {
+		return distributeur;
+	}
+	public void setDistributeur(DistributeurDTO distributeur) {
+		this.distributeur = distributeur;
+	}
+    
+    
+    
+}

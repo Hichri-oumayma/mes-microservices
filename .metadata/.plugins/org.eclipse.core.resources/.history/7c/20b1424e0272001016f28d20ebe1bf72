@@ -1,0 +1,30 @@
+package com.statistique_service.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
+
+@Entity
+@Table(name = "lignesstatistiques")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class LigneStatistique {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id_lignestat;
+
+    private Integer nombre;
+
+    @Column(name = "animaux_idanimal")
+    private Integer animalId;
+
+    @ManyToOne
+    @JoinColumn(name = "statistiques_id_statistique")
+    private Statistique statistique;
+
+    @OneToMany(mappedBy = "ligneStatistique", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<LigneLigneStatistique> ligneLigneStatistiques;
+}

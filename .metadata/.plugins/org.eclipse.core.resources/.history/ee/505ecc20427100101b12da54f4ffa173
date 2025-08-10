@@ -1,0 +1,5 @@
+package com.agriculteur.service.exception;
+
+public class ResourceNotFoundException {
+
+}

@@ -1,0 +1,5 @@
+package com.agriculteur.service.feignclient;
+
+public interface LocationClient {
+
+}

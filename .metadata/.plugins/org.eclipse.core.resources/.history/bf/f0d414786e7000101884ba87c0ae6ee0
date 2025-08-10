@@ -1,0 +1,29 @@
+package com.example.localisationservice.controllers;
+
+import com.example.localisationservice.services.ImadaService;
+import com.localisationservice.entity.Imada;
+
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/imadas")
+public class ImadaController {
+
+    private final ImadaService service;
+
+    public ImadaController(ImadaService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<Imada> getAll() {
+        return service.findAll();
+    }
+
+    @PostMapping
+    public Imada save(@RequestBody Imada i) {
+        return service.save(i);
+    }
+}

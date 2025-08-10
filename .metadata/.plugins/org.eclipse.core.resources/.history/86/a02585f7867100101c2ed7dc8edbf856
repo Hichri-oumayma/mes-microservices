@@ -1,0 +1,153 @@
+package com.agriculteur.service.DTO;
+
+import com.agriculteur.service.entity.Agriculteur;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class AgriculteurResponse {
+
+    private Integer id;
+    private String nom;
+    private String telephone;
+    private String cin;
+    private String codeABarre;
+    private String adresse;
+    private String positionMaps;
+
+    private GouvernoratDTO gouvernorat;
+    private DelegationDTO delegation;
+    private ImadaDTO imada;
+    private DistributeurDTO distributeur;
+
+    // ⚠️ Ce champ est redondant et inutile si tu as déjà les données ci-dessus
+    // private Agriculteur agriculteur; // SUPPRIMÉ car non utilisé, et cause duplication
+
+    // Constructeur utilisé pour construire à partir d'un Agriculteur et des DTO associés
+    public AgriculteurResponse(Agriculteur agriculteur, GouvernoratDTO gouv, DelegationDTO del, ImadaDTO imada, DistributeurDTO dist) {
+        this.id = agriculteur.getId();
+        this.nom = agriculteur.getNom();
+        this.telephone = agriculteur.getTelephone();
+        this.cin = agriculteur.getCin();
+        this.codeABarre = agriculteur.getCodeABarre();
+        this.adresse = agriculteur.getAdresse();
+        this.positionMaps = agriculteur.getPositionMaps();
+        this.gouvernorat = gouv;
+        this.delegation = del;
+        this.imada = imada;
+        this.distributeur = dist;
+    }
+
+    // Constructeur complet
+    public AgriculteurResponse(Integer id, String nom, String telephone, String cin, String codeABarre,
+                               String adresse, String positionMaps, Integer integer, Integer integer2,
+                               Integer integer3, Integer integer4) {
+        this.id = id;
+        this.nom = nom;
+        this.telephone = telephone;
+        this.cin = cin;
+        this.codeABarre = codeABarre;
+        this.adresse = adresse;
+        this.positionMaps = positionMaps;
+        this.gouvernorat = integer;
+        this.delegation = integer2;
+        this.imada = integer3;
+        this.distributeur = integer4;
+    }
+
+	public AgriculteurResponse(Integer id2, String nom2, String telephone2, String cin2, String codeABarre2,
+			String adresse2, String positionMaps2, GouvernoratDTO gouv, DelegationDTO del, ImadaDTO imada2,
+			DistributeurDTO dist) {
+		// TODO Auto-generated constructor stub
+	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
+	public String getNom() {
+		return nom;
+	}
+
+	public void setNom(String nom) {
+		this.nom = nom;
+	}
+
+	public String getTelephone() {
+		return telephone;
+	}
+
+	public void setTelephone(String telephone) {
+		this.telephone = telephone;
+	}
+
+	public String getCin() {
+		return cin;
+	}
+
+	public void setCin(String cin) {
+		this.cin = cin;
+	}
+
+	public String getCodeABarre() {
+		return codeABarre;
+	}
+
+	public void setCodeABarre(String codeABarre) {
+		this.codeABarre = codeABarre;
+	}
+
+	public String getAdresse() {
+		return adresse;
+	}
+
+	public void setAdresse(String adresse) {
+		this.adresse = adresse;
+	}
+
+	public String getPositionMaps() {
+		return positionMaps;
+	}
+
+	public void setPositionMaps(String positionMaps) {
+		this.positionMaps = positionMaps;
+	}
+
+	
+	public GouvernoratDTO getGouvernorat() {
+		return gouvernorat;
+	}
+	public void setGouvernorat(GouvernoratDTO gouvernorat) {
+		this.gouvernorat = gouvernorat;
+	}
+	public DelegationDTO getDelegation() {
+		return delegation;
+	}
+	public void setDelegation(DelegationDTO delegation) {
+		this.delegation = delegation;
+	}
+	public ImadaDTO getImada() {
+		return imada;
+	}
+	public void setImada(ImadaDTO imada) {
+		this.imada = imada;
+	}
+	public DistributeurDTO getDistributeur() {
+		return distributeur;
+	}
+	public void setDistributeur(DistributeurDTO distributeur) {
+		this.distributeur = distributeur;
+	}
+    
+    
+    
+}

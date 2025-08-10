@@ -1,0 +1,5 @@
+package com.agriculteur.service.entity;
+
+public class Agriculteur {
+
+}

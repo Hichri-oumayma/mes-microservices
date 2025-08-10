@@ -1,0 +1,5 @@
+package com.utilisateurservice;
+
+public class SecurityConfig {
+
+}

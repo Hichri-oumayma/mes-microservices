@@ -1,0 +1,5 @@
+package com.farmer.service.entity;
+
+public class Farmer {
+
+}

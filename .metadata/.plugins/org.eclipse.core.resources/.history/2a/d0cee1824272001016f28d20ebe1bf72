@@ -1,0 +1,38 @@
+package com.statistique_service.dto;
+
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+public class LigneStatistiqueDTO {
+    private Integer idLigneStat;
+    private Integer nombre;
+    private Integer animalId;
+    private List<LigneLigneStatistiqueDTO> ligneLigneStatistiques;
+	public Integer getIdLigneStat() {
+		return idLigneStat;
+	}
+	public void setIdLigneStat(Integer idLigneStat) {
+		this.idLigneStat = idLigneStat;
+	}
+	public Integer getNombre() {
+		return nombre;
+	}
+	public void setNombre(Integer nombre) {
+		this.nombre = nombre;
+	}
+	public Integer getAnimalId() {
+		return animalId;
+	}
+	public void setAnimalId(Integer animalId) {
+		this.animalId = animalId;
+	}
+	public List<LigneLigneStatistiqueDTO> getLigneLigneStatistiques() {
+		return ligneLigneStatistiques;
+	}
+	public void setLigneLigneStatistiques(List<LigneLigneStatistiqueDTO> ligneLigneStatistiques) {
+		this.ligneLigneStatistiques = ligneLigneStatistiques;
+	}
+	
+}

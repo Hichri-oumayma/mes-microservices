@@ -1,0 +1,5 @@
+package com.agriculteur.service.controller;
+
+public class AgriculteurController {
+
+}

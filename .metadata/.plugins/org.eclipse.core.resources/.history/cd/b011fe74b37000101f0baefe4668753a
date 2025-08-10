@@ -1,0 +1,96 @@
+package com.agriculteur.service.service;
+
+import com.agriculteur.service.DTO.*;
+import com.agriculteur.service.entity.Agriculteur;
+import com.agriculteur.service.repository.AgriculteurRepository;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class AgriculteurService {
+	  @Autowired
+    private AgriculteurRepository repository;
+    private final LocationClient locationClient;
+    private final DistributeurClient distributeurClient;
+
+    public AgriculteurResponse createAgriculteurWithLocation(AgriculteurRequest request) {
+
+        // Ajouter la localisation
+        GouvernoratDTO gouv = locationClient.saveGouvernorat(request.getGouvernorat());
+        DelegationDTO del = locationClient.saveDelegation(request.getDelegation());
+        ImadaDTO imada = locationClient.saveImada(request.getImada());
+
+        // Création de l’agriculteur
+        Agriculteur agriculteur = new Agriculteur();
+        agriculteur.setNomprenom(request.getNomprenom());
+        agriculteur.setAdresse(request.getAdresse());
+        agriculteur.setTelephone(request.getTelephone());
+        agriculteur.setLogin(request.getLogin());
+        agriculteur.setMotdepasse(request.getMotdepasse());
+        agriculteur.setEtat(true);
+        agriculteur.setGouvernoratId(gouv.getId());
+        agriculteur.setDelegationId(del.getIddelegation());
+        agriculteur.setImadaId(imada.getId_imada());
+
+        Agriculteur saved = repository.save(agriculteur);
+
+        return mapToResponse(saved);
+    }
+
+    public AgriculteurResponse createAgriculteurWithDistributeur(AgriculteurRequest request, int distributeurId) {
+
+        // Appel au distributeur-service
+        DistributeurDTO distributeur = distributeurClient.getDistributeur(distributeurId);
+
+        Agriculteur agriculteur = new Agriculteur();
+        agriculteur.setNomprenom(request.getNomprenom());
+        agriculteur.setAdresse(request.getAdresse());
+        agriculteur.setTelephone(request.getTelephone());
+        agriculteur.setLogin(request.getLogin());
+        agriculteur.setMotdepasse(request.getMotdepasse());
+        agriculteur.setEtat(true);
+        agriculteur.setDistributeurId(distributeurId);
+
+        Agriculteur saved = repository.save(agriculteur);
+
+        AgriculteurResponse response = mapToResponse(saved);
+        response.setDistributeur(distributeur);
+        return response;
+    }
+
+    public AgriculteurResponse getAgriculteur(int id) {
+        Agriculteur agriculteur = repository.findById(id).orElseThrow();
+
+        AgriculteurResponse response = mapToResponse(agriculteur);
+
+        if (agriculteur.getDistributeurId() != 0) {
+            DistributeurDTO distributeur = distributeurClient.getDistributeur(agriculteur.getDistributeurId());
+            response.setDistributeur(distributeur);
+        }
+
+        return response;
+    }
+
+    private AgriculteurResponse mapToResponse(Agriculteur agriculteur) {
+        AgriculteurResponse response = new AgriculteurResponse();
+        response.setId(agriculteur.getId());
+        response.setNomprenom(agriculteur.getNomprenom());
+        response.setAdresse(agriculteur.getAdresse());
+        response.setTelephone(agriculteur.getTelephone());
+        response.setEtat(agriculteur.isEtat());
+        response.setLogin(agriculteur.getLogin());
+
+        // Localisation
+        if (agriculteur.getGouvernoratId() != 0)
+            response.setGouvernorat(locationClient.getGouvernorat(agriculteur.getGouvernoratId()));
+        if (agriculteur.getDelegationId() != 0)
+            response.setDelegation(locationClient.getDelegation(agriculteur.getDelegationId()));
+        if (agriculteur.getImadaId() != 0)
+            response.setImada(locationClient.getImada(agriculteur.getImadaId()));
+
+        return response;
+    }
+}

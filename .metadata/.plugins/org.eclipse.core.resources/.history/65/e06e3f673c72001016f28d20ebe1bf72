@@ -1,0 +1,30 @@
+package com.statistique_service.controller;
+
+import com.statistique_service.dto.CreateStatistiqueRequest;
+import com.statistique_service.entity.Statistique;
+import com.statistique_service.service.StatistiqueService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/statistiques")
+@CrossOrigin("*")
+public class StatistiqueController {
+
+    @Autowired
+    private StatistiqueService statistiqueService;
+
+    // 🆕 Créer une statistique avec ses lignes et sous-lignes
+    @PostMapping
+    public ResponseEntity<Statistique> createStatistique(@RequestBody CreateStatistiqueRequest request) {
+        Statistique created = statistiqueService.createStatistique(request);
+        return ResponseEntity.ok(created);
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<StatistiqueDetailsDTO> getStatistique(@PathVariable int id) {
+        return ResponseEntity.ok(statistiqueService.getStatistiqueWithDetails(id));
+    }
+
+}

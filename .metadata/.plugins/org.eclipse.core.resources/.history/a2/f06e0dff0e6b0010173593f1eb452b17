@@ -1,0 +1,6 @@
+package com.alimentation.service.entity;
+
+public enum UniteConsommation {
+    KILOGRAMME, // كغ
+    SAK,        // شكارة
+}

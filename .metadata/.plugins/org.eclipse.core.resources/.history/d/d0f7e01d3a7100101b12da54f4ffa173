@@ -1,0 +1,5 @@
+package com.agriculteur.service.DTO;
+
+public class AgriculteurRequest {
+
+}

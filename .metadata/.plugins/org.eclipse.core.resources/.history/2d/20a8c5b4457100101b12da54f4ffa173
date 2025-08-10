@@ -1,0 +1,57 @@
+package com.agriculteur.service.controller;
+
+import com.agriculteur.service.DTO.AgriculteurRequest;
+import com.agriculteur.service.DTO.AgriculteurResponse;
+import com.agriculteur.service.entity.Agriculteur;
+import com.agriculteur.service.service.AgriculteurService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/agriculteurs")
+@RequiredArgsConstructor
+public class AgriculteurController {
+
+    private final AgriculteurService service;
+
+    // CREATE
+    @PostMapping
+    public ResponseEntity<AgriculteurResponse> create(@RequestBody AgriculteurRequest request) {
+        AgriculteurResponse response = service.createAgriculteurWithLocationAndDistributeur(request);
+        return ResponseEntity.ok(response);
+    }
+
+    // READ ALL
+    @GetMapping
+    public ResponseEntity<List<Agriculteur>> getAll() {
+        return ResponseEntity.ok(service.getAllAgriculteurs());
+    }
+
+    // READ ONE
+    @GetMapping("/{id}")
+    public ResponseEntity<Agriculteur> getById(@PathVariable int id) {
+        return ResponseEntity.ok(service.getAgriculteurById(id));
+    }
+
+    // UPDATE
+    @PutMapping("/{id}")
+    public ResponseEntity<Agriculteur> update(@PathVariable int id, @RequestBody Agriculteur updated) {
+        return ResponseEntity.ok(service.updateAgriculteur(id, updated));
+    }
+
+    // DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable int id) {
+        service.deleteAgriculteur(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    // GET AGRICULTEUR WITH LOCATION & DISTRIBUTEUR
+    @GetMapping("/with-location/{id}")
+    public ResponseEntity<AgriculteurResponse> getAgriculteurWithLocation(@PathVariable int id) {
+        return ResponseEntity.ok(service.getAgriculteurWithLocation(id));
+    }
+}

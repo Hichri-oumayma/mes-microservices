@@ -1,0 +1,18 @@
+package com.agriculteur.service.mapper;
+import com.agriculteur.service.DTO.AgriculteurDTO;
+import com.agriculteur.service.entity.Agriculteur;
+
+public class AgriculteurMapper {
+
+    public static Agriculteur toEntity(AgriculteurDTO dto) {
+        Agriculteur a = new Agriculteur();
+        a.setNom(dto.getNom());
+        a.setTelephone(dto.getTelephone());
+        a.setCin(dto.getCin());
+        a.setCodeABarre(dto.getCodeABarre());
+        a.setAdresse(dto.getAdresse());
+        a.setPositionMaps(dto.getPositionMaps());
+        // les FK de location et distributeur sont définis au service après appel externe
+        return a;
+    }
+}

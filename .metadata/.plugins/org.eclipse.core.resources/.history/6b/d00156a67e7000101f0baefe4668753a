@@ -1,0 +1,61 @@
+package com.distributor.service.service;
+import com.distributor.service.entity.Distributeur;
+import com.distributor.service.repository.DistributeurRepository;
+import com.localisationservice.entity.Delegation;
+import com.localisationservice.entity.Imada;
+import com.localisationservice.entity.Gouvernorat;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Optional;
+import com.distributor.service.DTO.DelegationDTO;
+import com.distributor.service.DTO.GouvernoratDTO;
+import com.distributor.service.DTO.ImadaDTO;
+import com.distributor.service.DTO.DistributeurResponse;
+import com.distributor.service.feignclient.LocationClient;
+
+@Service
+public class DistributeurService {
+	@Autowired
+	private LocationClient locationClient;
+    @Autowired
+    private DistributeurRepository repository;
+    public List<Distributeur> getAllDistributeurs() {
+        return repository.findAll();
+    }
+    public Optional<Distributeur> getDistributeurById(int id) {
+        return repository.findById(id);
+    }
+    public Distributeur createDistributeur(Distributeur d) {
+        return repository.save(d);
+    }
+    public void deleteDistributeur(int id) {
+        repository.deleteById(id);
+    }
+    public Distributeur updateDistributeur(int id, Distributeur newData) {
+        return repository.findById(id).map(d -> {
+            d.setNomprenom(newData.getNomprenom());
+            d.setTelephone(newData.getTelephone());
+            d.setAdresse(newData.getAdresse());
+            d.setNomcommercial(newData.getNomcommercial());
+            d.setMatriculefiscal(newData.getMatriculefiscal());
+            d.setAutorisation(newData.getAutorisation());
+            d.setEtat(newData.getEtat());
+            d.setLogin(newData.getLogin());
+            d.setMotdepasse(newData.getMotdepasse());
+            d.setGouvernoratId(newData.getGouvernoratId());
+            d.setDelegationId(newData.getDelegationId());
+            d.setImadaId(newData.getImadaId());
+            return repository.save(d);
+        }).orElse(null);
+    }
+    public DistributeurResponse getDistributeurWithLocation(int id) {
+        Distributeur distributeur = repo.findById(id).orElseThrow(() -> new RuntimeException("Distributeur non trouvé"));
+        Gouvernorat gouv = gouvernoratRepo.findById(distributeur.getIdGouvernorat()).orElse(null);
+        Delegation del = delegationRepo.findById(distributeur.getIdDelegation()).orElse(null);
+        Imada imada = imadaRepo.findById(distributeur.getIdImada()).orElse(null);
+
+        return new DistributeurResponse(distributeur, gouv, del, imada);
+    }
+}

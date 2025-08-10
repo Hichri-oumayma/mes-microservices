@@ -1,0 +1,9 @@
+package com.distributor.service.DTO;
+import lombok.Data;
+
+	@Data
+	public class DelegationDTO {
+	    private int iddelegation;
+	    private String nom;
+	}
+

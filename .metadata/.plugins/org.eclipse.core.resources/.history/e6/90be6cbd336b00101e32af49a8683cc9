@@ -1,0 +1,9 @@
+package com.example.utilisateurservice.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.utilisateurservice.entity.User;
+
+public interface UserRepository extends JpaRepository<User, String> {
+    boolean existsByEmail(String email);
+}

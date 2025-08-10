@@ -1,0 +1,6 @@
+package com.distributor.service.DTO;
+@Data
+public class GouvernoratDTO {
+    private int id_gouvernorat;
+    private String nom;
+}

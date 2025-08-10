@@ -1,0 +1,21 @@
+package com.agriculteur.service.entity;
+@Entity
+@Table(name = "agriculteurs")
+public class Agriculteur {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private String nom;
+    private String telephone;
+    private String cin;
+    private String codeABarre;
+    private String adresse;
+    private String positionMaps;
+
+    private Integer gouvernoratsIdGouvernorat;
+    private Integer delegationsIddelegation;
+    private Integer imadasIdImada;
+    private Integer distributeurId;
+}

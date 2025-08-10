@@ -1,0 +1,52 @@
+package com.farmer.service.controller;
+
+import org.springframework.web.bind.annotation.*;
+
+import com.farmer.service.entity.Farmer;
+import com.farmer.service.repository.FarmerRepository;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/farmers")
+public class FarmerController {
+
+    private final FarmerRepository farmerRepository;
+
+    public FarmerController(FarmerRepository farmerRepository) {
+        this.farmerRepository = farmerRepository;
+    }
+
+    @GetMapping
+    public List<Farmer> getAllFarmers() {
+        return farmerRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Farmer getFarmerById(@PathVariable Long id) {
+        return farmerRepository.findById(id).orElse(null);
+    }
+
+    @PostMapping
+    public Farmer createFarmer(@RequestBody Farmer farmer) {
+        return farmerRepository.save(farmer);
+    }
+
+    @PutMapping("/{id}")
+    public Farmer updateFarmer(@PathVariable Long id, @RequestBody Farmer updated) {
+        return farmerRepository.findById(id)
+                .map(farmer -> {
+                    farmer.setNom(updated.getNom());
+                    farmer.setPrenom(updated.getPrenom());
+                    farmer.setCin(updated.getCin());
+                    farmer.setAdresse(updated.getAdresse());
+                    return farmerRepository.save(farmer);
+                })
+                .orElse(null);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteFarmer(@PathVariable Long id) {
+        farmerRepository.deleteById(id);
+    }
+}

@@ -1,0 +1,33 @@
+package com.agriculteur.service.service;
+
+import com.agriculteur.service.entity.Agriculteur;
+import com.agriculteur.service.repository.AgriculteurRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class AgriculteurService {
+
+    private final AgriculteurRepository repository;
+
+    public AgriculteurService(AgriculteurRepository repository) {
+        this.repository = repository;
+    }
+
+    public Agriculteur saveAgriculteur(Agriculteur agriculteur) {
+        return repository.save(agriculteur);
+    }
+
+    public List<Agriculteur> getAllAgriculteurs() {
+        return repository.findAll();
+    }
+
+    public Agriculteur getAgriculteurById(Integer id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    public void deleteAgriculteur(Integer id) {
+        repository.deleteById(id);
+    }
+}

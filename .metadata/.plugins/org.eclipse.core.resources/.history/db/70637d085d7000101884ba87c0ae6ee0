@@ -1,0 +1,24 @@
+package com.distributor.service.entity;
+
+
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.distributor.service.DTO.DelegationDTO;
+import com.distributor.service.DTO.GouvernoratDTO;
+import com.distributor.service.DTO.ImadaDTO;
+
+@FeignClient(name = "location-service")
+public interface LocationClient {
+
+    @GetMapping("/gouvernorats/{id}")
+    GouvernoratDTO getGouvernoratById(@PathVariable int id);
+
+    @GetMapping("/delegations/{id}")
+    DelegationDTO getDelegationById(@PathVariable int id);
+
+    @GetMapping("/imadas/{id}")
+    ImadaDTO getImadaById(@PathVariable int id);
+}

@@ -1,0 +1,25 @@
+package com.example.localisationservice.controllers;
+
+import com.example.localisationservice.services.GouvernoratService;
+import com.localisationservice.entity.Gouvernorat;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+@RestController
+@RequestMapping("/api/gouvernorats")
+public class GouvernoratController {
+
+    @Autowired
+    private GouvernoratService gouvernoratService;
+
+    @GetMapping
+    public List<Gouvernorat> getAll() {
+        return gouvernoratService.getAllGouvernorats();
+    }
+
+    @PostMapping
+    public Gouvernorat create(@RequestBody Gouvernorat gouvernorat) {
+        return gouvernoratService.saveGouvernorat(gouvernorat);
+    }
+}

@@ -1,0 +1,5 @@
+package com.distributor.service;
+
+public class DTO {
+
+}

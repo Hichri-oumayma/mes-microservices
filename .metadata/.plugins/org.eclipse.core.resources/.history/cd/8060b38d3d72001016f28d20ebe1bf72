@@ -1,0 +1,15 @@
+package com.statistique_service.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class LigneLigneStatistiqueDTO {
+    private Integer idLigneLigneStat;
+    private Integer quantitecalculer;
+    private Integer quantitevalider;
+    private AlimentDTO aliment;
+}

@@ -1,0 +1,5 @@
+package com.distributor.service.repository;
+
+public interface DistributeurRepository {
+
+}

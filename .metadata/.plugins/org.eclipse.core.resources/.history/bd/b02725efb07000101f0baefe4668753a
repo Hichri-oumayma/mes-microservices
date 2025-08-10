@@ -1,0 +1,76 @@
+package com.agriculteur.service.service;
+import com.agriculteur.service.DTO.ImadaDTO;
+
+import com.agriculteur.service.DTO.AgriculteurDTO;
+import com.agriculteur.service.DTO.DelegationDTO;
+import com.agriculteur.service.DTO.GouvernoratDTO;
+import com.agriculteur.service.client.LocationClient;
+import com.agriculteur.service.entity.Agriculteur;
+import com.agriculteur.service.mapper.AgriculteurMapper;
+import com.agriculteur.service.repository.AgriculteurRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class AgriculteurService {
+
+	 @Autowired
+	    private AgriculteurRepository repository;
+
+	    @Autowired
+	    private LocationClient locationClient;
+	    
+    public AgriculteurService(AgriculteurRepository repository) {
+        this.repository = repository;
+    }
+
+    public Agriculteur saveAgriculteur(Agriculteur agriculteur) {
+        return repository.save(agriculteur);
+    }
+
+    public List<Agriculteur> getAllAgriculteurs() {
+        return repository.findAll();
+    }
+
+    public Agriculteur getAgriculteurById(Integer id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    public void deleteAgriculteur(Integer id) {
+        repository.deleteById(id);
+    }
+    public Agriculteur saveAgriculteur(AgriculteurDTO dto) {
+
+        // Enregistrer les données de localisation de l'agriculteur
+        GouvernoratDTO gouvAgri = locationClient.saveGouvernorat(dto.getGouvernorat());
+        DelegationDTO delAgri = locationClient.saveDelegation(dto.getDelegation());
+        ImadaDTO imadaAgri = locationClient.saveImada(dto.getImada());
+
+        // Enregistrer les données de localisation du distributeur
+        GouvernoratDTO gouvDist = locationClient.saveGouvernorat(dto.getDistributeurGouvernorat());
+        DelegationDTO delDist = locationClient.saveDelegation(dto.getDistributeurDelegation());
+        ImadaDTO imadaDist = locationClient.saveImada(dto.getDistributeurImada());
+
+        // Convertir le DTO en entité
+        Agriculteur agri = AgriculteurMapper.toEntity(dto);
+
+        // Affecter les IDs de localisation de l'agriculteur
+        agri.setGouvernorats_id_gouvernorat(gouvAgri.getId());
+        agri.setDelegations_iddelegation(delAgri.getId());
+        agri.setImadas_id_imada(imadaAgri.getId());
+
+        // Affecter l'ID du distributeur
+        agri.setDistributeurs_iddistributeur(dto.getDistributeurId());
+
+        // Affecter les IDs de localisation du distributeur
+        agri.setDistributeurs_gouvernorats_id_gouvernorat(gouvDist.getId());
+        agri.setDistributeurs_delegations_iddelegation(delDist.getId());
+        agri.setDistributeurs_imadas_id_imada(imadaDist.getId());
+
+        return repository.save(agri);
+    }
+
+}

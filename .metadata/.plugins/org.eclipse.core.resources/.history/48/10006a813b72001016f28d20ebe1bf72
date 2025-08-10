@@ -1,0 +1,5 @@
+package com.statistique_service.dto;
+
+public class StatistiqueDetailsDTO {
+
+}

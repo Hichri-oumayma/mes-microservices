@@ -1,0 +1,5 @@
+package com.statistique_service.feignclient;
+
+public interface AgriculteurClient {
+
+}

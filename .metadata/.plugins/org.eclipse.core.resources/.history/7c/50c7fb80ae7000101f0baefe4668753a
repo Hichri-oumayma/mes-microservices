@@ -1,0 +1,5 @@
+package com.agriculteur.service.client;
+
+public class LocationClient {
+
+}

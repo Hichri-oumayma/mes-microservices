@@ -1,0 +1,5 @@
+package com.distributor.service.exception;
+
+public class ResourceNotFoundException {
+
+}

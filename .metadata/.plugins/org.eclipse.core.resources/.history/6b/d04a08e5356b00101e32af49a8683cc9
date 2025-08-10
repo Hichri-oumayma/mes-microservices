@@ -1,0 +1,32 @@
+package com.utilisateur-service.controller;
+
+import com.utilisateur-service.entity.User;
+import com.utilisateur-service.service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+    @Autowired
+    private UserService service;
+
+    @PostMapping
+    public User createUser(@RequestBody User user) {
+        return service.saveUser(user);
+    }
+
+    @GetMapping
+    public List<User> getAllUsers() {
+        return service.getAllUsers();
+    }
+
+    @GetMapping("/exists/{email}")
+    public boolean checkEmail(@PathVariable String email) {
+        return service.emailExists(email);
+    }
+}

@@ -1,0 +1,7 @@
+package com.agriculteur.service.DTO;
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class TestDTO {
+    private String message;
+}

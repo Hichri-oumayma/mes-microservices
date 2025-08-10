@@ -1,0 +1,13 @@
+package com.distributor.service.entity;
+@FeignClient(name = "location-service")
+public interface LocationClient {
+
+    @GetMapping("/gouvernorats/{id}")
+    GouvernoratDTO getGouvernoratById(@PathVariable int id);
+
+    @GetMapping("/delegations/{id}")
+    DelegationDTO getDelegationById(@PathVariable int id);
+
+    @GetMapping("/imadas/{id}")
+    ImadaDTO getImadaById(@PathVariable int id);
+}

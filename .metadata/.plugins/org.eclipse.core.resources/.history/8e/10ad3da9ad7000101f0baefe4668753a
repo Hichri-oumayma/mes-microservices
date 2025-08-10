@@ -1,0 +1,5 @@
+package com.agriculteur.service.mapper;
+
+public class AgriculteurMapper {
+
+}

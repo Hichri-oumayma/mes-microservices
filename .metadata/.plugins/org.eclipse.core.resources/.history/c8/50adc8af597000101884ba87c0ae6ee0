@@ -1,0 +1,5 @@
+package com.distributor.service.controller;
+
+public class DistributeurController {
+
+}

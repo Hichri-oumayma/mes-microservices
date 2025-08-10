@@ -1,0 +1,30 @@
+package com.example.utilisateurservice.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "user_bd", uniqueConstraints = {
+        @UniqueConstraint(columnNames = "email")
+})
+public class User {
+
+    @Id
+    private String username;
+
+    @Column(nullable = false)
+    private String email;
+
+    @Column(nullable = false, length = 32)
+    private String password;
+
+    @Column(name = "create_time")
+    private LocalDateTime createTime;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createTime = LocalDateTime.now();
+    }
+
+    // Getters & Setters
+}

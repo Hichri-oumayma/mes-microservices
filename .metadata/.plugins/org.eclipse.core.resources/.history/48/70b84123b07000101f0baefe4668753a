@@ -1,0 +1,119 @@
+package com.agriculteur.service.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "agriculteurs")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Agriculteur {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer idagriculteurs;
+
+    private String nom;
+    private String telephone;
+    private String cin;
+    private String code_a_bare;
+    private String adresse;
+    private String position_maps;
+
+    private Integer gouvernorats_id_gouvernorat;
+    private Integer delegations_iddelegation;
+    private Integer imadas_id_imada;
+
+    private Integer distributeurs_iddistributeur;
+    private Integer distributeurs_gouvernorats_id_gouvernorat;
+    private Integer distributeurs_delegations_iddelegation;
+    private Integer distributeurs_imadas_id_imada;
+	public Integer getIdagriculteurs() {
+		return idagriculteurs;
+	}
+	public void setIdagriculteurs(Integer idagriculteurs) {
+		this.idagriculteurs = idagriculteurs;
+	}
+	public String getNom() {
+		return nom;
+	}
+	public void setNom(String nom) {
+		this.nom = nom;
+	}
+	public String getTelephone() {
+		return telephone;
+	}
+	public void setTelephone(String telephone) {
+		this.telephone = telephone;
+	}
+	public String getCin() {
+		return cin;
+	}
+	public void setCin(String cin) {
+		this.cin = cin;
+	}
+	public String getCode_a_bare() {
+		return code_a_bare;
+	}
+	public void setCode_a_bare(String code_a_bare) {
+		this.code_a_bare = code_a_bare;
+	}
+	public String getAdresse() {
+		return adresse;
+	}
+	public void setAdresse(String adresse) {
+		this.adresse = adresse;
+	}
+	public String getPosition_maps() {
+		return position_maps;
+	}
+	public void setPosition_maps(String position_maps) {
+		this.position_maps = position_maps;
+	}
+	public Integer getGouvernorats_id_gouvernorat() {
+		return gouvernorats_id_gouvernorat;
+	}
+	public void setGouvernorats_id_gouvernorat(Integer gouvernorats_id_gouvernorat) {
+		this.gouvernorats_id_gouvernorat = gouvernorats_id_gouvernorat;
+	}
+	public Integer getDelegations_iddelegation() {
+		return delegations_iddelegation;
+	}
+	public void setDelegations_iddelegation(Integer delegations_iddelegation) {
+		this.delegations_iddelegation = delegations_iddelegation;
+	}
+	public Integer getImadas_id_imada() {
+		return imadas_id_imada;
+	}
+	public void setImadas_id_imada(Integer imadas_id_imada) {
+		this.imadas_id_imada = imadas_id_imada;
+	}
+	public Integer getDistributeurs_iddistributeur() {
+		return distributeurs_iddistributeur;
+	}
+	public void setDistributeurs_iddistributeur(Integer distributeurs_iddistributeur) {
+		this.distributeurs_iddistributeur = distributeurs_iddistributeur;
+	}
+	public Integer getDistributeurs_gouvernorats_id_gouvernorat() {
+		return distributeurs_gouvernorats_id_gouvernorat;
+	}
+	public void setDistributeurs_gouvernorats_id_gouvernorat(Integer distributeurs_gouvernorats_id_gouvernorat) {
+		this.distributeurs_gouvernorats_id_gouvernorat = distributeurs_gouvernorats_id_gouvernorat;
+	}
+	public Integer getDistributeurs_delegations_iddelegation() {
+		return distributeurs_delegations_iddelegation;
+	}
+	public void setDistributeurs_delegations_iddelegation(Integer distributeurs_delegations_iddelegation) {
+		this.distributeurs_delegations_iddelegation = distributeurs_delegations_iddelegation;
+	}
+	public Integer getDistributeurs_imadas_id_imada() {
+		return distributeurs_imadas_id_imada;
+	}
+	public void setDistributeurs_imadas_id_imada(Integer distributeurs_imadas_id_imada) {
+		this.distributeurs_imadas_id_imada = distributeurs_imadas_id_imada;
+	}
+	
+
+}

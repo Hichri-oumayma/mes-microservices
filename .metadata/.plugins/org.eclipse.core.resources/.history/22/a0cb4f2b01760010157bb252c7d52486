@@ -1,0 +1,5 @@
+package com.alimentation.service;
+
+public @interface FeignClientpublic {
+
+}

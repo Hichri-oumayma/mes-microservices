@@ -1,0 +1,30 @@
+package com.agriculteur.service.feignclient;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.agriculteur.service.DTO.GouvernoratDTO;
+import com.agriculteur.service.DTO.ImadaDTO;
+import com.agriculteur.service.DTO.DelegationDTO;
+@FeignClient(name = "location-service")
+public interface LocationClient {
+
+    @GetMapping("/api/gouvernorats/{id}")
+    GouvernoratDTO getGouvernorat(@PathVariable Integer id);
+
+    @GetMapping("/api/delegations/{id}")
+    DelegationDTO getDelegation(@PathVariable Integer id);
+
+    @GetMapping("/api/imadas/{id}")
+    ImadaDTO getImada(@PathVariable Integer id);
+
+    @PostMapping("/api/gouvernorats")
+    GouvernoratDTO saveGouvernorat(@RequestBody GouvernoratDTO gouv);
+
+    @PostMapping("/api/delegations")
+    DelegationDTO saveDelegation(@RequestBody DelegationDTO del);
+
+    @PostMapping("/api/imadas")
+    ImadaDTO saveImada(@RequestBody ImadaDTO imada); // <- C'est ce qu'il vous manque
+}
